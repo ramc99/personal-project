@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="page-title">PDF Security</h2>
+<p class="page-subtitle">Protect a PDF with a password or unlock an existing password‑protected PDF.</p>
+
+<form method="post" enctype="multipart/form-data" class="card" style="max-width:600px;">
+    <div class="form-group">
+        <label>Action</label>
+        <div>
+            <label class="inline-flex items-center">
+                <input type="radio" name="action" value="protect" checked class="mr-2">
+                Protect
+            </label>
+            <label class="inline-flex items-center ml-4">
+                <input type="radio" name="action" value="unlock" class="mr-2">
+                Unlock
+            </label>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="file">PDF file</label>
+        <div class="file-zone">
+            <input type="file" name="file" id="file" accept=".pdf" required>
+            <div class="zone-icon"><i class="fa-regular fa-file-pdf"></i></div>
+            <div class="zone-text"><strong>Click to browse</strong> or drag &amp; drop</div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" name="password" id="password" required class="w-full p-2 border rounded">
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-2">Submit</button>
+</form>
+{% endblock %}

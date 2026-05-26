@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="page-title">PDF Comparison</h2>
+<p class="page-subtitle">Upload two PDFs to compare them.</p>
+<form method="post" enctype="multipart/form-data" class="card" style="max-width:600px;">
+    <div class="form-group">
+        <label for="file1">First PDF</label>
+        <div class="file-zone">
+            <input type="file" name="file1" id="file1" accept=".pdf" required>
+            <div class="zone-icon"><i class="fa-regular fa-file-pdf"></i></div>
+            <div class="zone-text"><strong>Click to browse</strong> or drag &amp; drop</div>
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="file2">Second PDF</label>
+        <div class="file-zone">
+            <input type="file" name="file2" id="file2" accept=".pdf" required>
+            <div class="zone-icon"><i class="fa-regular fa-file-pdf"></i></div>
+            <div class="zone-text"><strong>Click to browse</strong> or drag &amp; drop</div>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary mt-2">Compare</button>
+</form>
+{% endblock %}

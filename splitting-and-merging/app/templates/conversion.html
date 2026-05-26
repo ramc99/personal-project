@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="page-title">PDF Conversion</h2>
+<p class="page-subtitle">Convert PDFs to various formats and vice‑versa.</p>
+
+<form id="conv-form" method="post" enctype="multipart/form-data" class="card">
+    <div class="form-group">
+        <label for="file">Select file</label>
+        <div class="file-zone">
+            <input type="file" name="file" id="file" required>
+            <div class="zone-icon"><i class="fa-regular fa-file"></i></div>
+            <div class="zone-text"><strong>Click to browse</strong> or drag &amp; drop</div>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="target-select">Conversion target</label>
+        <select id="target-select" name="target-select" class="w-full" required>
+            <option value="docx">PDF → Word (DOCX)</option>
+            <option value="excel">PDF → Excel (XLSX)</option>
+            <option value="csv">PDF → CSV</option>
+            <option value="image">PDF → Image (PNG)</option>
+            <option value="pdf_from_images">Images → PDF</option>
+            <!-- Future targets (not yet implemented) -->
+            <option value="pptx">PDF → PowerPoint (PPTX)</option>
+            <option value="word_to_pdf">Word → PDF</option>
+            <option value="excel_to_pdf">Excel → PDF</option>
+            <option value="pptx_to_pdf">PowerPoint → PDF</option>
+            <option value="html_to_pdf">HTML → PDF</option>
+            <option value="xml_to_pdf">XML → PDF</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Convert</button>
+</form>
+
+<script>
+    // Adjust form action based on selected target before submit
+    const form = document.getElementById('conv-form');
+    form.addEventListener('submit', function(e) {
+        const target = document.getElementById('target-select').value;
+        this.action = `/pdf/conversion/${target}`;
+    });
+</script>
+{% endblock %}

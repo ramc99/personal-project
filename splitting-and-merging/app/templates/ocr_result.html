@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="page-title">OCR Result – {{ filename }}</h2>
+<pre class="bg-gray-100 p-4 rounded whitespace-pre-wrap">{{ text }}</pre>
+<a href="{{ url_for('pdf_toolkit.ocr') }}" class="btn btn-primary mt-4">Run another OCR</a>
+{% endblock %}

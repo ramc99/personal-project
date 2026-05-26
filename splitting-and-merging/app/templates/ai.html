@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="page-title">AI Assistant</h2>
+<p class="page-subtitle">Ask a question – the backend forwards it to your Ollama model.</p>
+
+<form method="post" class="card" style="max-width:600px;">
+    <div class="form-group">
+        <label for="prompt">Prompt</label>
+        <textarea id="prompt" name="prompt" rows="4" class="w-full p-2 border rounded" required>{{ prompt|default('') }}</textarea>
+    </div>
+    <button type="submit" class="btn btn-primary mt-2">Send</button>
+</form>
+
+{% if response %}
+    <div class="card mt-4">
+        <h3 class="text-lg font-semibold mb-2">Response</h3>
+        <pre class="whitespace-pre-wrap bg-gray-100 p-2 rounded">{{ response }}</pre>
+    </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PDF Toolkit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {font-family: 'Inter', sans-serif; background: #f1f4f9; color: #1a2035; margin: 2rem;}
+    h1 {margin-bottom: 1rem;}
+    ul {list-style:none; padding:0;}
+    li {margin: .5rem 0;}
+    a {color:#4a6cf7; text-decoration:none; font-weight:600;}
+    a:hover {text-decoration:underline;}
+  </style>
+</head>
+<body>
+  <h1>PDF Toolkit</h1>
+  <ul>
+    <li><a href="{{ url_for('pdf_toolkit.conversion_home') }}">Conversion</a></li>
+    <li><a href="{{ url_for('pdf_toolkit.editor') }}">Editor</a></li>
+    <li><a href="{{ url_for('pdf_toolkit.ocr') }}">OCR</a></li>
+    <li><a href="{{ url_for('pdf_toolkit.security') }}">Security</a></li>
+    <li><a href="{{ url_for('pdf_toolkit.ai') }}">AI Helper</a></li>
+  </ul>
+</body>
+</html>
